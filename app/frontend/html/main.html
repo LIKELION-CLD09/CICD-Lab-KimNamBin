@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사내 공유 자원 예약 시스템 - 자원 예약</title>
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<!-- 상단 네비게이션 바 (GNB) -->
+<header class="gnb">
+  <div class="gnb-inner">
+    <div class="gnb-left">
+      <a href="main.html" class="brand-logo">
+                    <span class="logo-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </span>
+        <span class="logo-text">사내 자원 포털</span>
+      </a>
+
+      <nav class="gnb-nav" aria-label="주요 메뉴">
+        <a href="main.html" class="nav-link active">자원 예약</a>
+        <a href="my-reservations.html" class="nav-link" id="navMyReservations">내 예약 내역</a>
+        <a href="admin.html" class="nav-link hidden" id="navAdmin">
+          <span class="admin-dot"></span>관리자 콘솔
+        </a>
+      </nav>
+    </div>
+
+    <div class="gnb-right">
+      <div class="user-profile-chip" id="userProfileChip">
+        <span class="user-avatar" id="userAvatar">U</span>
+        <div class="user-meta">
+          <span class="user-dept" id="userDept">부서</span>
+          <span class="user-name" id="userName">사용자</span>
+        </div>
+      </div>
+      <button type="button" class="btn-logout" id="logoutBtn">로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<!-- 메인 컨텐츠 영역 -->
+<main class="main-container">
+  <!-- 1. 상단 요약 배너 (나의 예약 일정 리스트 + 현황 요약) -->
+  <section class="hero-section" aria-label="나의 예약 현황">
+    <div class="upcoming-banner" id="upcomingBanner">
+      <div class="upcoming-header">
+        <div class="upcoming-header-left">
+          <span class="peach-badge">나의 예약 일정</span>
+          <span class="upcoming-summary-text" id="upcomingSummaryText">일정을 불러오는 중...</span>
+        </div>
+        <a href="my-reservations.html" class="upcoming-more-link">상세 내역 →</a>
+      </div>
+
+      <!-- 예약이 없을 때 표시 -->
+      <div class="upcoming-empty" id="upcomingEmpty">
+        <h2 class="upcoming-title" style="margin-bottom: 0;">현재 예정된 예약 일정이 없습니다</h2>
+      </div>
+
+      <!-- 예약이 1건 이상 있을 때 간결한 리스트로 표시 -->
+      <ul class="upcoming-list hidden" id="upcomingList"></ul>
+    </div>
+
+    <div class="summary-stats">
+      <div class="stat-card">
+        <span class="stat-label">현재 예약 가능 자원</span>
+        <div class="stat-value-row">
+          <strong class="stat-value" id="statAvailableCount">-</strong>
+          <span class="stat-unit">개</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">내 활성 예약</span>
+        <div class="stat-value-row">
+          <strong class="stat-value highlight" id="statMyActiveCount">-</strong>
+          <span class="stat-unit">건</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 자원 탐색 & 스마트 필터 바 -->
+  <section class="catalog-section">
+    <div class="section-header">
+      <h2 class="section-title" style="margin-bottom: 0;">공유 자원 목록</h2>
+      <div class="result-counter">
+        검색 결과 <strong id="resourceTotalCount">0</strong>건
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <!-- 유형 세그먼트 탭 -->
+      <div class="type-segment" role="tablist" aria-label="자원 유형 필터">
+        <button type="button" class="segment-btn active" data-type="">전체</button>
+        <button type="button" class="segment-btn" data-type="MEETING_ROOM">회의실</button>
+        <button type="button" class="segment-btn" data-type="EQUIPMENT">공용 장비</button>
+      </div>
+
+      <!-- 상세 조건 입력 그룹 -->
+      <div class="filter-controls">
+        <div class="search-input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="filterKeyword" placeholder="자원명 또는 위치 검색">
+          <button type="button" class="clear-search-btn hidden" id="clearKeywordBtn" aria-label="검색어 지우기">×</button>
+        </div>
+
+        <button type="button" class="btn-reset-filter" id="resetFilterBtn" title="필터 초기화">초기화</button>
+      </div>
+    </div>
+
+    <!-- 3. 자원 카드 그리드 -->
+    <div class="resource-grid" id="resourceGrid">
+      <div class="resource-card skeleton"></div>
+      <div class="resource-card skeleton"></div>
+      <div class="resource-card skeleton"></div>
+    </div>
+
+    <!-- 검색 결과 없음 상태 -->
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">🔍</div>
+      <h3>조건에 일치하는 공유 자원이 없습니다</h3>
+      <p>검색어를 변경하거나 필터 조건을 초기화해 다시 확인해 보세요.</p>
+      <button type="button" class="btn-outline-primary" id="emptyResetBtn" style="width: auto; padding: 10px 20px;">
+        전체 자원 보기
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- 4. 예약 신청 모달 -->
+<div class="modal-backdrop hidden" id="reservationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow" id="modalResourceTypeBadge">회의실 예약</span>
+        <h3 class="modal-title" id="modalTitle">자원 예약 신청</h3>
+      </div>
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="모달 닫기">×</button>
+    </div>
+
+    <div class="modal-resource-summary">
+      <div class="summary-main">
+        <strong id="modalResourceName">대회의실 A</strong>
+        <span class="policy-tag" id="modalApprovalPolicy">즉시 확정</span>
+      </div>
+      <div class="summary-meta" id="modalResourceMeta">본관 3층 · 최대 12명 수용</div>
+    </div>
+
+    <form id="reservationForm" class="modal-form" novalidate>
+      <input type="hidden" id="modalResourceId">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reserveDate">이용 날짜</label>
+          <input type="date" id="reserveDate" required>
+        </div>
+      </div>
+
+      <div class="form-row two-cols">
+        <div class="form-group">
+          <label for="reserveStartTime">시작 시간</label>
+          <select id="reserveStartTime" required></select>
+        </div>
+        <div class="form-group">
+          <label for="reserveEndTime">종료 시간</label>
+          <select id="reserveEndTime" required></select>
+        </div>
+      </div>
+
+      <!-- 해당 날짜의 예약 불가능 시간 안내 (확정 + 승인 대기 포함) -->
+      <div class="booked-slots-box">
+        <div class="booked-slots-header">
+          <span class="booked-slots-title">예약 불가능 시간</span>
+          <span class="booked-slots-date" id="bookedSlotsDateLabel"></span>
+        </div>
+        <div class="booked-slots-list" id="bookedSlotsList">
+          <span class="booked-empty-text">해당 날짜에 예약 불가능한 시간이 없습니다.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reservePurpose">사용 목적</label>
+        <input type="text" id="reservePurpose" maxlength="100" placeholder="예: 주간 스프린트 회의, 신규 프로젝트 킥오프" required>
+        <div class="purpose-chips">
+          <button type="button" class="purpose-chip" data-purpose="팀 정기 회의">팀 정기 회의</button>
+          <button type="button" class="purpose-chip" data-purpose="프로젝트 협업 미팅">프로젝트 협업 미팅</button>
+          <button type="button" class="purpose-chip" data-purpose="외부 고객사 미팅">외부 고객사 미팅</button>
+          <button type="button" class="purpose-chip" data-purpose="업무용 장비 대여">업무용 장비 대여</button>
+        </div>
+      </div>
+
+      <div class="modal-notice" id="modalApprovalNotice">
+        예약 신청 즉시 확정되며, 중복된 시간대 예약이 있는 경우 자동으로 안내됩니다.
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" id="cancelModalBtn">취소</button>
+        <button type="submit" class="btn-primary" id="submitReservationBtn">예약 신청하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 토스트 알림 컨테이너 -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
+

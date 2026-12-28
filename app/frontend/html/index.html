@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사내 공유 자원 예약 시스템 - 로그인</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="brand-badge">사내 자원 포털</div>
+            <h1>사내 공유 자원 예약 시스템</h1>
+            <p>회의실 및 공용 장비 예약 · 관리 서비스</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="login">로그인</button>
+            <button type="button" class="tab-btn" data-tab="signup">회원가입</button>
+        </div>
+
+        <div id="alertBox" class="alert-box hidden" role="alert"></div>
+
+        <!-- 로그인 폼 -->
+        <form id="loginForm" class="auth-form active" novalidate>
+            <div class="form-group">
+                <label for="loginId">아이디</label>
+                <input type="text" id="loginId" name="loginId" placeholder="아이디를 입력하세요" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">비밀번호</label>
+                <input type="password" id="loginPassword" name="password" placeholder="비밀번호를 입력하세요" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn-primary" id="loginSubmitBtn">로그인</button>
+        </form>
+
+        <!-- 회원가입 폼 -->
+        <form id="signupForm" class="auth-form" novalidate>
+            <div class="form-group">
+                <label for="signupLoginId">아이디</label>
+                <input type="text" id="signupLoginId" name="loginId" placeholder="사용할 아이디 입력" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="signupName">이름</label>
+                <input type="text" id="signupName" name="name" placeholder="실명 입력 (예: 홍길동)" required autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label for="signupDepartment">부서</label>
+                <select id="signupDepartment" name="department" required>
+                    <option value="" disabled selected>소속 부서를 선택하세요</option>
+                    <option value="개발팀">개발팀</option>
+                    <option value="기획팀">기획팀</option>
+                    <option value="디자인팀">디자인팀</option>
+                    <option value="인사총무팀">인사총무팀</option>
+                    <option value="재무회계팀">재무회계팀</option>
+                    <option value="영업마케팅팀">영업마케팅팀</option>
+                    <option value="경영지원팀">경영지원팀</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="signupEmail">이메일</label>
+                <input type="email" id="signupEmail" name="email" placeholder="example@company.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label for="signupPassword">비밀번호</label>
+                <input type="password" id="signupPassword" name="password" placeholder="비밀번호 입력" required autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label for="signupPasswordConfirm">비밀번호 확인</label>
+                <input type="password" id="signupPasswordConfirm" name="passwordConfirm" placeholder="비밀번호 다시 입력" required autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="btn-primary" id="signupSubmitBtn">회원가입</button>
+        </form>
+    </div>
+</div>
+
+<script src="../js/auth.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,420 @@
+/* ========================
+   1. 상단 네비게이션 (GNB)
+   ======================== */
+.gnb {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-default);
+}
+
+.gnb-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 68px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gnb-left {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(255, 96, 0, 0.25);
+}
+
+.logo-text {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.gnb-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    position: relative;
+    padding: 8px 14px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+    background-color: #F5F5F5;
+}
+
+.nav-link.active {
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+    font-weight: 700;
+}
+
+.nav-link.hidden {
+    display: none;
+}
+
+.admin-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+}
+
+.gnb-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 6px;
+    background-color: var(--bg-warm-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.user-profile-chip:hover,
+.user-profile-chip.active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 96, 0, 0.12);
+}
+
+.user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.user-dept {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.user-dept::after {
+    content: "·";
+    margin-left: 6px;
+    color: var(--border-warm);
+}
+
+.user-name {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.btn-logout {
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-logout:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+}
+
+/* ========================
+   2. 메인 레이아웃 & 프로필 배너
+   ======================== */
+.main-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+}
+
+.profile-hero {
+    margin-bottom: 24px;
+}
+
+.profile-banner {
+    background-color: var(--bg-warm-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 18px;
+    padding: 24px 28px;
+    box-shadow: 0 6px 20px rgba(255, 96, 0, 0.05);
+}
+
+.profile-banner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.peach-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: var(--color-primary-badge);
+    border-radius: 6px;
+}
+
+.btn-back-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.btn-back-link:hover {
+    text-decoration: underline;
+}
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.large-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 16px rgba(255, 96, 0, 0.22);
+    flex-shrink: 0;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.profile-sub-meta {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* ========================
+   3. 내 정보 수정 카드
+   ======================== */
+.profile-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-default);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+}
+
+.card-header {
+    margin-bottom: 22px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-primary);
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 96, 0, 0.14);
+}
+
+.form-group input.readonly-input {
+    background-color: #F4F5F7;
+    color: #6B7280;
+    border-color: #E5E7EB;
+    cursor: not-allowed;
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--border-default);
+    margin: 4px 0;
+}
+
+.password-guide {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    background-color: var(--bg-warm-card);
+    border: 1px solid var(--border-warm);
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.btn-secondary {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: #F3F4F6;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #E5E7EB;
+}
+
+.profile-form .btn-primary {
+    width: auto;
+    padding: 12px 24px;
+    font-size: 14px;
+}
+
+/* ========================
+   4. 토스트 알림
+   ======================== */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    min-width: 280px;
+    max-width: 380px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background-color: #1F1F1F;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.toast.success {
+    border-left: 4px solid var(--color-primary);
+}
+
+.toast.error {
+    border-left: 4px solid #EF4444;
+}
+
+@media (max-width: 640px) {
+    .form-grid-two {
+        grid-template-columns: 1fr;
+    }
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+    .form-actions .btn-primary,
+    .form-actions .btn-secondary {
+        width: 100%;
+    }
+}
+

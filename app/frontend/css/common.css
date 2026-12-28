@@ -1,0 +1,88 @@
+:root {
+    /* 브랜드 & 포인트 컬러 */
+    --color-primary: #FF6000;
+    --color-primary-hover: #E55600;
+    --color-primary-soft: #FFF3EB;
+    --color-primary-badge: #FFE4D2;
+    --color-primary-border: #FFD2B5;
+
+    /* 배경 & 카드 컬러 */
+    --bg-page: #FAFAFA;
+    --bg-card: #FFFFFF;
+    --bg-warm-card: #FFF3EB;
+
+    /* 텍스트 컬러 */
+    --text-primary: #1F1F1F;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+
+    /* 테두리 & 그림자 */
+    --border-default: #E5E7EB;
+    --border-warm: #F3D9C8;
+    --shadow-card: 0 8px 24px rgba(31, 31, 31, 0.05);
+
+    /* 상태 배지 컬러 */
+    --status-success-bg: #ECFDF3;
+    --status-success-text: #15803D;
+    --status-warning-bg: #FFF3EB;
+    --status-warning-text: #FF6000;
+    --status-danger-bg: #FEF2F2;
+    --status-danger-text: #DC2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+/* 기본 오렌지 채움 버튼 */
+.btn-primary {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.btn-primary:disabled {
+    background-color: #FFB284;
+    border-color: #FFB284;
+    cursor: not-allowed;
+}
+
+/* 보조 흰색 + 오렌지 테두리 버튼 (이미지의 하단 버튼 스타일) */
+.btn-outline-primary {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--color-primary-soft);
+}
+
