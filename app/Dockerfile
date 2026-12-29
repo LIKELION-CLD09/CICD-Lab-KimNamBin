@@ -1,5 +1,5 @@
 # Stage 1: JDK 21 환경에서 Gradle JAR 빌드
-FROM eclipse-temurin:21-jdk AS builder
+FROM --platform=$BUILDPLATFORM eclipse-temurin:21-jdk AS builder
 WORKDIR /workspace
 COPY gradlew .
 COPY gradle gradle
