@@ -18,6 +18,9 @@ spec:
         - name: my-app
           image: ghcr.io/likelion-cld09/cicd-lab-kimnambin:sha-19ef5e1
           imagePullPolicy: IfNotPresent
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: k8s
           ports:
             - containerPort: 8080
           readinessProbe:
