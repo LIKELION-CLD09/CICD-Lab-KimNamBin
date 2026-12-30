@@ -19,6 +19,7 @@ class VersionControllerTest {
 
     @Test
     void versionEndpointReturnsOkAndVersionField() throws Exception {
+        // 주석
         mockMvc.perform(get("/api/version"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.version").exists())
