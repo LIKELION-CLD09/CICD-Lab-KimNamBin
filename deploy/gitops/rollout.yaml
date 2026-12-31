@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: my-app
-          image: ghcr.io/likelion-cld09/cicd-lab-kimnambin:sha-568c31d
+          image: ghcr.io/likelion-cld09/cicd-lab-kimnambin:sha-6ac27ef
           imagePullPolicy: IfNotPresent
           env:
             - name: SPRING_PROFILES_ACTIVE
